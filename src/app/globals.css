@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --background: #172b55;
+  --foreground: #f8faff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-handwriting: var(--font-caveat), cursive;
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(185, 165, 232, 0.18) 0%, transparent 48%),
+    radial-gradient(ellipse at 84% 14%, rgba(169, 221, 245, 0.14) 0%, transparent 44%),
+    linear-gradient(155deg, #35205f 0%, #24255a 48%, #172b55 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.postcard-stamp-border {
+  position: relative;
+  padding: 12px;
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(circle at 8px 0, #e6ebf8 5px, transparent 5.5px),
+    radial-gradient(circle at 8px 100%, #e6ebf8 5px, transparent 5.5px),
+    radial-gradient(circle at 0 8px, #e6ebf8 5px, transparent 5.5px),
+    radial-gradient(circle at 100% 8px, #e6ebf8 5px, transparent 5.5px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(53, 32, 95, 0.88) 0 10px,
+      transparent 10px 16px,
+      rgba(169, 221, 245, 0.9) 16px 22px,
+      transparent 22px 28px,
+      rgba(23, 43, 85, 0.88) 28px 38px,
+      transparent 38px 44px
+    );
+  background-size: 16px 100%, 16px 100%, 100% 16px, 100% 16px, 100% 100%;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y, no-repeat;
+  background-position: top left, bottom left, top left, top right, center;
+}
+
+.postage-stamp {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(circle at 5px 0, #f8faff 3px, transparent 3.5px),
+    radial-gradient(circle at 5px 100%, #f8faff 3px, transparent 3.5px),
+    radial-gradient(circle at 0 5px, #f8faff 3px, transparent 3.5px),
+    radial-gradient(circle at 100% 5px, #f8faff 3px, transparent 3.5px);
+  background-size: 10px 100%, 10px 100%, 100% 10px, 100% 10px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+.snow-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snow-backdrop::before,
+.snow-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -260px 0 0 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.snow-backdrop::before {
+  background-size: 260px 260px;
+  background-image:
+    radial-gradient(1.5px 1.5px at 28px 40px, rgba(248, 250, 255, 0.52) 50%, transparent 100%),
+    radial-gradient(1px 1px at 98px 124px, rgba(169, 221, 245, 0.45) 50%, transparent 100%),
+    radial-gradient(2px 2px at 176px 68px, rgba(248, 250, 255, 0.48) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 226px 196px, rgba(185, 165, 232, 0.42) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66px 218px, rgba(248, 250, 255, 0.46) 50%, transparent 100%);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: snow-fall 26s linear infinite;
+  }
+}
+
+.snow-backdrop::after {
+  background-size: 320px 320px;
+  inset: -320px 0 0 0;
+  background-image:
+    radial-gradient(1px 1px at 52px 84px, rgba(248, 250, 255, 0.36) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 154px 192px, rgba(169, 221, 245, 0.34) 50%, transparent 100%),
+    radial-gradient(1px 1px at 274px 116px, rgba(248, 250, 255, 0.32) 50%, transparent 100%);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: snow-fall-far 38s linear infinite;
+  }
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 260px, 0);
+  }
+}
+
+@keyframes snow-fall-far {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 320px, 0);
+  }
+}
